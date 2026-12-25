@@ -22,7 +22,7 @@ GENESIS_PREV_HASH = "0" * 64
 HASH_ALGORITHM = "sha256"
 
 # Neo4j Graph Database Configuration (isolated graph schema)
-NEO4J_URI = os.getenv("NEO4J_URI", "neo4j+s://a227a007.databases.neo4j.io")
-NEO4J_USERNAME = os.getenv("NEO4J_USERNAME", "a227a007")
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "VlzhzJk5cxTdssPKLGJlZkOpMMQ-cuzMxtQVep_mlC0")
+NEO4J_URI = os.getenv("NEO4J_URI", "")
+NEO4J_USERNAME = os.getenv("NEO4J_USERNAME", "")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")

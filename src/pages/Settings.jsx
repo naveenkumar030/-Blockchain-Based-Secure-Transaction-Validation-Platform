@@ -51,7 +51,6 @@ const DEFAULT_SETTINGS = {
 
   // Webhook
   webhookUrl: 'https://api.myenterprise.com/webhooks/securechain',
-  webhookSecret: 'whsec_98a72b1049c812d3e4f5a6b7c8d9e0f1',
   eventsMined: true,
   eventsTamper: true,
   eventsFraud: true,
@@ -62,7 +61,14 @@ export default function Settings() {
   const [settings, setSettings] = useState(() => {
     try {
       const saved = localStorage.getItem('securechain_settings');
-      return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
+      if (!saved) return DEFAULT_SETTINGS;
+      const savedSettings = JSON.parse(saved);
+      if (savedSettings && typeof savedSettings === 'object') {
+        delete savedSettings.webhookSecret;
+        localStorage.setItem('securechain_settings', JSON.stringify(savedSettings));
+        return { ...DEFAULT_SETTINGS, ...savedSettings };
+      }
+      return DEFAULT_SETTINGS;
     } catch {
       return DEFAULT_SETTINGS;
     }
@@ -72,7 +78,6 @@ export default function Settings() {
   const [saveAlert, setSaveAlert] = useState(false);
   const [isSyncingNeo4j, setIsSyncingNeo4j] = useState(false);
   const [syncStatus, setSyncStatus] = useState(null);
-  const [copiedWebhook, setCopiedWebhook] = useState(false);
   const [pingStatus, setPingStatus] = useState(null);
 
   // Mock API Keys
@@ -645,32 +650,7 @@ export default function Settings() {
                   className="w-full bg-[#FAF9F5] border border-[#E8E6DC] rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#141413] focus:bg-white focus:border-[#D97757] outline-none"
                 />
               </div>
-
-              <div>
-                <label className="block text-[11px] font-bold text-[#8C8980] uppercase mb-1">
-                  Signing Secret (HMAC-SHA256)
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="password"
-                    readOnly
-                    value={settings.webhookSecret}
-                    className="flex-1 bg-[#FAF9F5] border border-[#E8E6DC] rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#595856]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard.writeText(settings.webhookSecret);
-                      setCopiedWebhook(true);
-                      setTimeout(() => setCopiedWebhook(false), 2000);
-                    }}
-                    className="px-4 py-2 bg-white hover:bg-[#F5F3ED] border border-[#E8E6DC] rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
-                  >
-                    {copiedWebhook ? <Check size={12} className="text-[#2E7D32]" /> : <Copy size={12} />}
-                    <span>{copiedWebhook ? 'Copied' : 'Copy Secret'}</span>
-                  </button>
-                </div>
-              </div>
+              <p className="text-xs text-[#595856]">Signing secrets must be managed by the server and must not be stored in browser settings.</p>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <button

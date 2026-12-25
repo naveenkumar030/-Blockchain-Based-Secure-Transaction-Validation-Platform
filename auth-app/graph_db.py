@@ -12,9 +12,9 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-NEO4J_URI = os.getenv("NEO4J_URI", "neo4j+s://a227a007.databases.neo4j.io")
-NEO4J_USERNAME = os.getenv("NEO4J_USERNAME", "a227a007")
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "VlzhzJk5cxTdssPKLGJlZkOpMMQ-cuzMxtQVep_mlC0")
+NEO4J_URI = os.getenv("NEO4J_URI", "")
+NEO4J_USERNAME = os.getenv("NEO4J_USERNAME", "")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
 
 _driver: Optional[Driver] = None
